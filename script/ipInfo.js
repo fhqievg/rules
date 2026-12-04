@@ -246,17 +246,16 @@ var flags = new Map([
 
 var body = $response.body;
 var obj = JSON.parse(body);
-var ip = obj["query"];
-//var title = flags.get(obj["countryCode"]) + " " + obj['regionName'] + ' · ' + City_ValidCheck(obj["city"]); //+Area_check(obj['country']);
-var title = flags.get(obj["countryCode"]) + " " + City_ValidCheck(obj["city"]);
-var subtitle = ISP_ValidCheck(obj["org"] || obj.as);
+let ip = obj["query"];
+let subtitle = ISP_ValidCheck(obj["org"] || obj.as);
 /*if (typeof $environment !== 'undefined' && $environment.params) {
   subtitle = $environment.params + ' · ' + subtitle;
 }*/
 if (subtitle.length <= 12) {
   subtitle += ' · ' + ip;
+  let title = flags.get(obj["countryCode"]) + " " + City_ValidCheck(obj["regionName"]) + ' · ' + City_ValidCheck(obj["city"]); //+Area_check(obj['country']);
 } else {
-  title += ' · ' + ip;
+  let title = flags.get(obj["countryCode"]) + " " + City_ValidCheck(obj["city"]) + ' · ' + ip;
 }
 
 var description =
