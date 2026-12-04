@@ -246,18 +246,12 @@ var flags = new Map([
 
 var body = $response.body;
 var obj = JSON.parse(body);
+var title = flags.get(obj["countryCode"]) + " " + obj['regionName'] + ' · ' + City_ValidCheck(obj["city"]); //+Area_check(obj['country']);
 var ip = obj["query"];
-var subtitle = ISP_ValidCheck(obj["org"] || obj.as);
+var subtitle = ISP_ValidCheck(obj["org"] || obj.as) + ' · ' + ip;
 /*if (typeof $environment !== 'undefined' && $environment.params) {
   subtitle = $environment.params + ' · ' + subtitle;
 }*/
-if (subtitle.length <= 12) {
-  subtitle += ' · ' + ip;
-  var title = flags.get(obj["countryCode"]) + " " + City_ValidCheck(obj["regionName"]) + ' · ' + City_ValidCheck(obj["city"]); //+Area_check(obj['country']);
-} else {
-  var title = flags.get(obj["countryCode"]) + " " + City_ValidCheck(obj["city"]) + ' · ' + ip;
-}
-
 var description =
   "服务商:" +
   obj["isp"] +
