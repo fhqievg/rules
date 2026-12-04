@@ -248,10 +248,16 @@ var body = $response.body;
 var obj = JSON.parse(body);
 var title = flags.get(obj["countryCode"]) + " " + City_ValidCheck(obj["regionName"]) + ' · ' + City_ValidCheck(obj["city"]); //+Area_check(obj['country']);
 var ip = obj["query"];
-var subtitle = ISP_ValidCheck(obj["org"] || obj.as) + ' · ' + ip;
+var subtitle = ISP_ValidCheck(obj["org"] || obj.as);
 /*if (typeof $environment !== 'undefined' && $environment.params) {
   subtitle = $environment.params + ' · ' + subtitle;
 }*/
+if (subtitle.length <= 12) {
+  subtitle += ' · ' + ip;
+} else {
+  title = flags.get(obj["countryCode"]) + " " + City_ValidCheck(obj["city"]) + ' · ' + ip;
+}
+
 var description =
   "服务商:" +
   obj["isp"] +
