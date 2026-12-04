@@ -186,7 +186,7 @@ var flags = new Map([
   ["KP", "🇰🇵"],
   ["KY", "🇰🇾"],
   ["KZ", "🇰🇿"],
-  ["🇱🇦", "LA"],
+  ["LA", "🇱🇦"],
   ["NZ", "🇳🇿"],
   ["PK", "🇵🇰"],
   ["NO", "🇳🇴"],
@@ -246,9 +246,10 @@ var flags = new Map([
 
 var body = $response.body;
 var obj = JSON.parse(body);
-var title = flags.get(obj["countryCode"]) + " " + obj['regionName'] + ' · ' + City_ValidCheck(obj["city"]); //+Area_check(obj['country']);
 var ip = obj["query"];
-var subtitle = ISP_ValidCheck(obj["org"] || obj.as) + ' · ' + ip;
+//var title = flags.get(obj["countryCode"]) + " " + obj['regionName'] + ' · ' + City_ValidCheck(obj["city"]); //+Area_check(obj['country']);
+var title = flags.get(obj["countryCode"]) + " " + City_ValidCheck(obj["city"]) + ' · ' + ip;
+var subtitle = ISP_ValidCheck(obj["org"] || obj.as);
 /*if (typeof $environment !== 'undefined' && $environment.params) {
   subtitle = $environment.params + ' · ' + subtitle;
 }*/
