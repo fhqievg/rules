@@ -1,5 +1,5 @@
 /** 
-☑️ 资源解析器 ©𝐒𝐡𝐚𝐰𝐧  ⟦2026-12-31 21:06⟧
+☑️ 资源解析器 ©𝐒𝐡𝐚𝐰𝐧  ⟦2026-12-31 17:06⟧
 ----------------------------------------------------------
 🛠 发现 𝐁𝐔𝐆 请反馈: https://t.me/ShawnKOP_Parser_Bot
 ⛳️ 关注 🆃🅶 相关频道: https://t.me/QuanX_API
@@ -279,13 +279,6 @@ $parser.hashSchema = function () {
       var pair = /^\s*([^:：\s]+)\s*[:：]\s*(.+)$/.exec(entry);
       if (pair) descriptions[pair[1]] = pair[2];
     });
-    
-    // 收集 Quantumult X 原生参数的逐项描述
-    var qxDescriptions = Object.create(null);
-    content.split(/\r?\n/).forEach(function (line) {
-      var match = /^[ \t]*#!arg-desc[ \t]+([^\s=]+)[ \t]*=[ \t]*(.*)$/.exec(line);
-      if (match) qxDescriptions[match[1]] = match[2].replace(/\\n/g, "\n");
-    });
     // 大部分模块只有几行声明，不为每条重写创建子串或逐条执行字段解析。
     var loon = false;
     lines = [];
@@ -309,7 +302,7 @@ $parser.hashSchema = function () {
       if (arg) {
         var type = arg[1].toLowerCase();
         var values = type === "select" ? arg[3].split(/\s*\|\s*/).filter(Boolean) : [arg[3]];
-        add("qx", arg[2], { type: type, default: values[0], options: values.map(choice), description: qxDescriptions[arg[2]] || "" });
+        add("qx", arg[2], { type: type, default: values[0], options: values.map(choice), description: descriptions[arg[2]] || "" });
         return;
       }
       var surge = /^#!arguments\s*=\s*(.*)$/i.exec(line);
