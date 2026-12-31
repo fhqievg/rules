@@ -295,14 +295,20 @@ $parser.hashSchema = function () {
     if (content.includes("[") && /\[\s*argument\s*\]/i.test(content)) {
       lines = content.match(/^[ \t]*(?:#!arg[^\r\n]*|\[[^\r\n]*\]|[^\s=;#]+[ \t]*=[ \t]*(?:input|select|switch|number|integer|url)\b[^\r\n]*)/gim) || [];
     }
+    // 收集 Quantumult X 原生参数的逐项描述
+    var qxDescriptions = Object.create(null);
     lines.forEach(function (line) {
       line = line.trim();
       if (/^\[.+\]/.test(line)) loon = /^\[\s*argument\s*\]/i.test(line);
       var arg = /^#!arg\s+(switch|text|select|number|integer|url)\s+([^\s=]+)\s*=\s*(.*)$/i.exec(line);
+      var desc = /^#!arg-desc\s+([^\s=]+)\s*=\s*(.*)$/i.exec(line.trim());
+      if (desc) {
+        qxDescriptions[desc[1]] = desc[2].replace(/\\n/g, "\n");
+      }
       if (arg) {
         var type = arg[1].toLowerCase();
         var values = type === "select" ? arg[3].split(/\s*\|\s*/).filter(Boolean) : [arg[3]];
-        add("qx", arg[2], { type: type, default: values[0], options: values.map(choice) });
+        add("qx", arg[2], { type: type, default: values[0], options: values.map(choice), description: qxDescriptions[arg[2]] || "" });
         return;
       }
       var surge = /^#!arguments\s*=\s*(.*)$/i.exec(line);
